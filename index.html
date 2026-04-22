@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>with u be my friend? 🖤💖</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #000000; /* Hitam Pekat */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #ffffff;
+        }
+
+        .container {
+            text-align: center;
+            background: #1a1a1a; /* Hitam Abu-abu */
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid #ff69b4; /* Border Pink */
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #ff69b4; /* Pink Menyala */
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .gif-container img {
+            width: 180px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 3px solid #ff69b4;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        #yesBtn {
+            background-color: #ff69b4;
+            color: #000;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.5);
+        }
+
+        #yesBtn:hover {
+            background-color: #ff1493;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #333;
+            color: #ff69b4;
+            border: 1px solid #ff69b4;
+        }
+
+        #response {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="askSection">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y4eG14bmZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/5K7ngCymyK_4T3VPez/giphy.gif" alt="Cute Sticker">
+            </div>
+            <h1>with u be my friend? 🖤💖</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="accepted()">Yes!</button>
+                <button id="noBtn" onmouseover="moveButton()">No</button>
+            </div>
+            <p class="footer-text">Think carefully... (๑ > ⚡ < ๑)</p>
+        </div>
+
+        <div id="response">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y4eG14bmZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/K676f6p2V6p5lZ7L9y/giphy.gif" alt="Happy Sticker">
+            <h1 style="color: #ff69b4;">Besties Forever! 🖤💖</h1>
+            <p>I knew you couldn't say no to this vibe.</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const askSection = document.getElementById('askSection');
+        const response = document.getElementById('response');
+
+        let yesSize = 1;
+
+        function moveButton() {
+            // Suara klik atau getar bisa ditambahkan di sini
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Tombol Yes makin besar setiap kali No dihindari
+            yesSize += 0.15;
+            yesBtn.style.transform = `scale(${yesSize})`;
+            yesBtn.style.zIndex = "999";
+        }
+
+        function accepted() {
+            askSection.style.display = 'none';
+            response.style.display = 'block';
+            
+            // Efek simpel saat berhasil
+            document.body.style.background = "radial-gradient(circle, #2b001a 0%, #000000 100%)";
+        }
+    </script>
+</body>
+</html>
